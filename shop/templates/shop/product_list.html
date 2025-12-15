@@ -1,0 +1,83 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}Տեսականի - Ձեռագործ{% endblock %}
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">Մեր տեսականին</h1>
+<!--Ցույց ենք տալիս ապրանքների քանակը -->
+        <p class="page-subtitle">
+            {% if products_count %}
+                Գտնվել է {{ products_count }} ապրանք
+            {% endif %}
+        </p>
+    </div>
+</section>
+<!-- Ապրանքների ցուցակի հիմնական հատված -->
+<section class="products-section">
+    <div class="container">
+        {% if products %}
+            <div class="products-grid">
+                {% for product in products %}
+                    <!-- Ամեն ապրանքի քարտ -->
+                    <div class="product-card">
+                        <a href="{% url 'shop:product_detail' product.pk %}" class="product-image-link">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}"
+                                     alt="{{ product.name }}"
+                                     class="product-image">
+                            {% else %}
+                                <div class="product-image-placeholder">
+                                    <span>Նկար չկա</span>
+                                </div>
+
+                            {% endif %}
+                        </a>
+                        <div class="product-info">
+                            <h3 class="product-title">
+                                <a href="{% url 'shop:product_detail' product.pk %}">
+                                    {{ product.name }}
+                                </a>
+                            </h3>
+                            <p class="product-description">
+                                {{ product.description|truncatewords:12 }}
+                            </p>
+                            <p class="product-price">{{ product.price|floatformat:0 }} դրամ</p>
+                            <div class="product-stock">
+                                {% if product.stock > 0 %}
+                                    <span class="stock-available">✓ Առկա է պահեստում</span>
+                                {% else %}
+                                    <span class="stock-unavailable">Չկա պահեստում</span>
+                                {% endif %}
+                            </div>
+                            <a href="{% url 'shop:product_detail' product.pk %}"
+                               class="btn btn-secondary">
+                                Դիտել ապրանքը
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-products">
+                <h2>Ապրանքներ չկան</h2>
+                <p>Ներողություն, այս պահին խանութում ապրանքներ չկան։</p>
+                <p>Խնդրում ենք այցելել ավելի ուշ։</p>
+                <a href="{% url 'shop:home' %}" class="btn btn-primary">
+                    Վերադառնալ գլխավոր էջ
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Հարցեր ունե՞ք</h2>
+            <p>Մենք միշտ պատրաստ ենք օգնել ձեզ ընտրել իդեալական ապրանքը։</p>
+            <p>Կապ՝ +374 77 777-777</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="hy">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<title>
+			{% block title %}Ձեռագործ - Հայկական ձեռագործ արհեստներ{% endblock %}
+		</title>
+
+		<!-- Հիմնական CSS ֆայլի միացում -->
+		{% load static %}
+		<link rel="stylesheet" href="{% static 'css/main.css' %}" />
+
+		<!-- Արգելափակել լրացուցիչ CSS -->
+		{% block extra_css %}{% endblock %}
+	</head>
+	<body>
+		<!-- Նավիգացիոն վահանակ -->
+		<nav class="navbar">
+			<div class="container">
+				<div class="navbar-brand">
+					<a href="{% url 'shop:home' %}" class="logo">
+						<span class="logo-text">Ձեռագործ</span>
+						<span class="logo-subtitle">Ձեռագործ արհեստներ</span>
+					</a>
+				</div>
+				<ul class="navbar-menu">
+					<li class="navbar-item">
+						<a href="{% url 'shop:home' %}" class="navbar-link">Գլխավոր</a>
+					</li>
+
+					<li class="navbar-item">
+						<a href="{% url 'shop:product_list' %}" class="navbar-link"
+							>Տեսականի</a
+						>
+					</li>
+
+					<li class="navbar-item">
+						<a href="{% url 'shop:view_cart' %}" class="navbar-link cart-link">
+							Զամբյուղ {% if cart_count > 0 %}
+							<span class="cart-badge">{{ cart_count }}</span>
+							{% endif %}
+						</a>
+					</li>
+				</ul>
+			</div>
+		</nav>
+
+		<!-- Էջի հիմնական բովանդակությունը -->
+		<main class="main-content">{% block content %} {% endblock %}</main>
+		<!-- Կայքի footer հատվածը -->
+		<footer class="footer">
+			<div class="container">
+				<div class="footer-content">
+					<div class="footer-section">
+						<h3>Ձեռագործ</h3>
+						<p>Հայկական ձեռագործ արհեստների առցանց խանութ</p>
+					</div>
+					<div class="footer-section">
+						<h3>Կապ</h3>
+						<p>Հեռ: +374 77 777-777</p>
+						<p>Էլ. փոստ: info@dzeragorts.am</p>
+					</div>
+					<div class="footer-section">
+						<h3>Տեղեկատվություն</h3>
+						<p>Բոլոր իրավունքները պաշտպանված են © 2025</p>
+					</div>
+				</div>
+			</div>
+		</footer>
+
+		<!-- Հավելյալ JavaScript բլոկ -->
+		{% block extra_js %}{% endblock %}
+	</body>
+</html>

@@ -1,0 +1,104 @@
+{% extends 'shop/base.html' %} {% load static %} {% block title %}Գլխավոր -
+Ձերագործ{% endblock %} {% block content %}
+
+<!-- Բարի գալուստ -->
+<section class="hero">
+	<div class="container">
+		<div class="hero-content">
+			<h1 class="hero-title">Բարի գալուստ Ձերագործ</h1>
+			<p class="hero-subtitle">Հայկական ձեռագործ արհեստների առցանց խանութ</p>
+			<p class="hero-description">
+				Բարի գալուստ մեր խանութ, որտեղ կարող եք գտնել բացառիկ ձեռագործ
+				ապրանքներ, պատրաստված հայ վարպետների սիրով և հմտությամբ։
+			</p>
+			<!-- Կատալոգի կոճակ -->
+			<a href="{% url 'shop:product_list' %}" class="btn btn-primary"
+				>Դիտել բոլոր ապրանքները</a
+			>
+		</div>
+	</div>
+</section>
+
+<!-- Առաջարկվող ապրանքներ -->
+<section class="featured-products">
+	<div class="container">
+		<h2 class="section-title">Առաջարկվող ապրանքներ</h2>
+		{% if products %}
+		<div class="products-grid">
+			{% for product in products %}
+			<div class="product-card">
+				<a
+					href="{% url 'shop:product_detail' product.pk %}"
+					class="product-image-link"
+				>
+					{% if product.image %}
+					<img
+						src="{{ product.image.url }}"
+						alt="{{ product.name }}"
+						class="product-image"
+					/>
+					{% else %}
+					<div class="product-image-placeholder">
+						<span>Նկար չկա</span>
+					</div>
+					{% endif %}
+				</a>
+
+				<!-- Ապրանքի տեղեկատվություն -->
+				<div class="product-info">
+					<h3 class="product-title">
+						<a href="{% url 'shop:product_detail' product.pk %}">
+							{{ product.name }}
+						</a>
+					</h3>
+					<p class="product-description">
+						{{ product.description|truncatewords:15 }}
+					</p>
+					<p class="product-price">{{ product.price|floatformat:0 }} դրամ</p>
+					<a
+						href="{% url 'shop:product_detail' product.pk %}"
+						class="btn btn-secondary"
+					>
+						Դիտել
+					</a>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+
+		<!-- Բոլոր ապրանքների հղում -->
+		<div class="view-all-link">
+			<a href="{% url 'shop:product_list' %}" class="btn btn-outline">
+				Դիտել բոլոր ապրանքները →
+			</a>
+		</div>
+
+		{% else %}
+		<!-- Երբ ապրանքներ չկան -->
+		<div class="no-products">
+			<p>Այս պահին ապրանքներ չկան։</p>
+			<p>Խնդրում ենք կրկին այցելել մի փոքր ուշ։</p>
+		</div>
+		{% endif %}
+	</div>
+</section>
+
+<!-- Մեր մասին -->
+<section class="about-section">
+	<div class="container">
+		<div class="about-content">
+			<h2 class="section-title">Մեր մասին</h2>
+			<p>
+				<b>Ձերագործը</b> առցանց հարթակ է, որը միավորում է հայ վարպետների ստեղծած
+				եզակի ձեռագործ արհեստներ։ Մեզ մոտ կգտնեք կերամիկա, գորգեր, զարդեր, փայտե
+				ապրանքներ և շատ ավելին։
+			</p>
+			<p>
+				Յուրաքանչյուր ապրանք պատրաստված է սիրով և հայկական ավանդույթների
+				պահպանմամբ։
+			</p>
+		</div>
+	</div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,203 @@
+{% extends 'shop/base.html' %} {% load static %} {% block title %}Զամբյուղ -
+Ձերագործ{% endblock %} {% block content %}
+
+<!-- Էջի վերնագիր -->
+<section class="page-header">
+	<div class="container">
+		<h1 class="page-title">Ձեր զամբյուղը</h1>
+		<p class="page-subtitle">Դուք չէք ընտրել ապրանք(ներ)</p>
+	</div>
+</section>
+
+<!-- Զամբյուղի հիմնական բովանդակություն -->
+<section class="cart-section">
+	<div class="container">
+		{% if messages %}
+		<div class="messages">
+			{% for message in messages %}
+			<div class="message message-{{ message.tags }}">{{ message }}</div>
+			{% endfor %}
+		</div>
+		{% endif %} {% if cart_items %}
+		<!-- Եթե զամբյուղը դատարկ չէ -->
+		<div class="cart-content">
+			<!-- Ապրանքների ցուցակ -->
+			<div class="cart-main">
+				<h2 class="section-subtitle">Ապրանքներ ({{ cart_count }})</h2>
+
+				<div class="cart-items">
+					{% for item in cart_items %}
+					<div class="cart-item">
+						<!-- Ապրանքի նկար -->
+						<div class="cart-item-image">
+							{% if item.product.image %}
+							<img
+								src="{{ item.product.image.url }}"
+								alt="{{ item.product.name }}"
+								style="width: 40%;"
+							/>
+							{% else %}
+							<div class="cart-item-placeholder">📦</div>
+							{% endif %}
+						</div><hr style="border: none; margin: 0; margin-top: 2%;">
+
+						<!-- Ապրանքի տվյալներ -->
+						<div class="cart-item-details">
+							<h3 class="cart-item-name">
+								<a href="{% url 'shop:product_detail' item.product.pk %}">
+									{{ item.product.name }}
+								</a>
+							</h3>
+							<p class="cart-item-price">
+								{{ item.product.price|floatformat:0 }} դրամ × {{ item.quantity }}
+							</p>
+						</div>
+
+						<!-- Քանակի փոփոխման դաշտ -->
+						<div class="cart-item-quantity">
+							<form
+								method="post"
+								action="{% url 'shop:update_cart_quantity' item.product.pk %}"
+								class="quantity-form"
+							>
+								{% csrf_token %}
+								<label for="quantity-{{ item.product.pk }}">Քանակ:</label>
+								<input
+									type="number"
+									id="quantity-{{ item.product.pk }}"
+									name="quantity"
+									value="{{ item.quantity }}"
+									min="1"
+									max="{{ item.product.stock }}"
+									class="quantity-input"
+								/><br>
+								<button type="submit" class="btn btn-secondary btn-small" style="margin: 1% 0;">
+									Թարմացնել
+								</button>
+							</form>
+							<span class="stock-info" 
+								>(Մնացել է: {{ item.product.stock }} հատ)</span
+							>
+						</div>
+						<!-- Ենթագումար -->
+						<div class="cart-item-subtotal">
+							<span class="subtotal-label">Ենթագումար:</span>
+							<span class="subtotal-amount"
+								>{{ item.subtotal|floatformat:0 }} դրամ</span
+							>
+						</div>
+						<!-- Ապրանքի հեռացում -->
+						<div class="cart-item-remove">
+							<form
+								method="post"
+								action="{% url 'shop:remove_from_cart' item.product.pk %}"
+							>
+								{% csrf_token %}
+								<button type="submit" class="btn btn-secondary btn-remove" style="margin-top: 1%;">✕ Հեռացնել</button>
+							</form>
+						</div><hr style="border: none; margin: 0; margin-top: 2%;">
+					</div>
+					{% endfor %}
+				</div>
+			</div>
+			<!--Ընդհանուր գումար + պատվեր -->
+			<div class="cart-sidebar">
+				<!-- Ընդհանուր գումարի ամփոփում -->
+				<div class="cart-summary">
+					<h2 class="section-subtitle">Ընդամենը</h2>
+
+					<div class="summary-row">
+						<span>Ապրանքներ:</span>
+						<span>{{ cart_count }} հատ</span>
+					</div>
+
+					<div class="summary-row summary-total">
+						<span>Ընդհանուր գումար:</span>
+						<span class="total-amount"
+							>{{ total_price|floatformat:0 }} դրամ</span
+						>
+					</div>
+
+					<p class="summary-note">✓ Անվճար առաքում Երևանում</p>
+				</div>
+
+				<!-- Պատվերի ձևակերպման ձև -->
+				<div class="checkout-form-container">
+					<h2 class="section-subtitle">Պատվիրել</h2>
+
+					 <form method="post" action="{% url 'shop:checkout' %}" class="checkout-form">
+						{% csrf_token %}
+
+						<div class="form-group">
+							<label for="customer_name" class="required">Անուն Ազգանուն</label><br>
+							<input
+								type="text"
+								id="customer_name"
+								name="customer_name"
+								class="form-control"
+								required
+								placeholder="Օրինակ՝ Արամ Պետրոսյան"
+							/>
+						</div><br>
+
+						<div class="form-group">
+							<label for="customer_phone" class="required">Հեռախոս</label><br>
+							<input
+								type="tel"
+								id="customer_phone"
+								name="customer_phone"
+								class="form-control"
+								required
+								placeholder="+374 XX XXX XXX"
+							/>
+						</div><br>
+
+						<div class="form-group">
+							<label for="customer_address" class="required">Հասցե</label><br>
+							<textarea
+								id="customer_address"
+								name="customer_address"
+								class="form-control"
+								rows="3"
+								required
+								placeholder="Օրինակ՝ Երևան, Աբովյան փ. 10, բն. 25"
+							></textarea>
+						</div><br>
+
+						<div class="form-group">
+							<label for="notes">Լրացուցիչ նշումներ (ոչ պարտադիր)</label><br>
+							<textarea
+								id="notes"
+								name="notes"
+								class="form-control"
+								rows="3"
+								placeholder="Օրինակ՝ Խնդրում եմ զանգահարել մինչև առաքումը"
+							></textarea>
+						</div>
+
+						<button type="submit" class="btn btn-primary btn-large btn-block">
+							✓ Հաստատել պատվերը
+						</button>
+
+						<p class="form-note">
+							* Սեղմելով "Հաստատել պատվերը" դուք համաձայնում եք մեր պայմաններին
+						</p>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		{% else %}
+		<!-- Եթե զամբյուղը դատարկ է -->
+		<div class="empty-cart">
+			<h2>Ձեր զամբյուղը դատարկ է</h2>
+			<p>Ավելացրեք ապրանքներ զամբյուղին և վերադարձեք այստեղ պատվիրելու համար</p>
+			<a href="{% url 'shop:product_list' %}" class="btn btn-primary btn-large">
+				Դեպի տեսականի
+			</a>
+		</div>
+		{% endif %}
+	</div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'shop/base.html' %} {% load static %} {% block title %}{{
+product.name }} - Ձեռագործ{% endblock %} {% block content %} >
+<section class="breadcrumbs">
+	<div class="container">
+		<nav class="breadcrumb-nav">
+			<a href="{% url 'shop:home' %}" class="breadcrumb-link">Գլխավոր</a>
+			<span class="breadcrumb-separator">/</span>
+			<a href="{% url 'shop:product_list' %}" class="breadcrumb-link"
+				>Տեսականի</a
+			>
+			<span class="breadcrumb-separator">/</span>
+			<span class="breadcrumb-current">{{ product.name }}</span>
+		</nav>
+	</div>
+</section>
+
+<!-- Ապրանքի հիմնական տեղեկություն -->
+<section class="product-detail">
+	<div class="container">
+		<div class="product-detail-grid">
+			<div class="product-detail-image">
+				{% if product.image %}
+				<img
+					src="{{ product.image.url }}"
+					alt="{{ product.name }}"
+					class="detail-image"
+				/>
+				{% else %}
+				<div class="detail-image-placeholder">
+					<span>Նկար չկա</span>
+				</div>
+				{% endif %}
+			</div>
+			<div class="product-detail-info">
+				<!-- Ապրանքի անվանում -->
+				<h1 class="detail-title">{{ product.name }}</h1>
+				<!--Ապրանքի գինը-->
+				<div class="detail-price-section">
+					<p class="detail-price">
+						{{ product.price|floatformat:0 }} <span class="currency">դրամ</span>
+					</p>
+				</div>
+				<!-- Պահեստում առկայություն -->
+				<div class="detail-stock">
+					{% if product.stock > 0 %}
+					<!-- Ապրանքը կա պահեստում -->
+					<span class="stock-badge stock-available"> ✓ Առկա է պահեստում </span>
+					<p class="stock-quantity">Քանակ՝ {{ product.stock }} հատ</p>
+					{% else %}
+					<!-- Ապրանքը պահեստում չկա -->
+					<span class="stock-badge stock-unavailable"> ✕ Չկա պահեստում </span>
+					{% endif %}
+				</div>
+
+				<hr class="detail-divider" />
+				<div class="detail-description">
+					<h2 class="detail-section-title">Նկարագրություն</h2>
+					<div class="description-text">
+						{{ product.description|linebreaks }}
+					</div>
+				</div>
+
+				<hr class="detail-divider" />
+				<div class="detail-actions">
+					{% if product.stock > 0 %}
+					<!-- Ապրանքը կա պահեստում — ցույց է տալիս ակտիվ ձևը -->
+					<form method="post" action="{% url 'shop:add_to_cart' product.pk %}">
+						{% csrf_token %}
+						<button type="submit" class="btn btn-primary btn-large">
+							🛒 Ավելացնել զամբյուղին
+						</button>
+					</form>
+					{% else %}
+					<!-- Ապրանքը չկա պահեստում — կոճակը անջատված է -->
+					<button class="btn btn-disabled btn-large" disabled>
+						Չկա պահեստում
+					</button>
+					{% endif %}
+				</div>
+				<div class="detail-extra-info">
+					<ul class="info-list">
+						<li>✓ Անվճար առաքում Երևանում</li>
+						<li>✓ 100% ձեռագործ արտադրություն</li>
+						<li>✓ Բնօրինակ հայկական արհեստ</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="back-to-catalog">
+	<div class="container">
+		<a href="{% url 'shop:product_list' %}" class="btn btn-outline">
+			← Վերադառնալ տեսականուն
+		</a>
+	</div>
+</section>
+
+{% endblock %}

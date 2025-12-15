@@ -1,0 +1,108 @@
+{% extends 'shop/base.html' %} {% load static %} {% block title %}Պատվերը
+հաստատված է - Ձեռագործ{% endblock %} {% block content %}
+
+<section class="order-success-section">
+	<div class="container">
+		<div class="success-icon">✓</div>
+		<h1 class="page-title">Շնորհակալություն!</h1>
+		<p class="page-subtitle">Ձեր պատվերը հաջողությամբ ընդունվել է</p>
+		<div class="order-success-message">
+			<p>
+				<strong>Պատվերի համար՝ #{{ order.id }}</strong>
+			</p>
+			<p>
+				Մենք մոտ ժամանակներս կկապվենք Ձեզ հետ՝ պատվերի մանրամասները հաստատելու
+				համար։
+			</p>
+			<p>
+				Կարող եք հետևել պատվերի կարգավիճակին՝ գրելով համարը՝
+				<strong>#{{ order.id }}</strong>
+			</p>
+		</div>
+		<div class="order-details">
+			<h2 class="section-subtitle">Պատվերի մանրամասներ</h2>
+			<div class="order-info-row">
+				<span>Պատվերի համար:</span>
+				<span><strong>#{{ order.id }}</strong></span>
+			</div>
+
+			<div class="order-info-row">
+				<span>Անուն:</span>
+				<span>{{ order.customer_name }}</span>
+			</div>
+
+			<div class="order-info-row">
+				<span>Հեռախոս:</span>
+				<span>{{ order.customer_phone }}</span>
+			</div>
+
+			<div class="order-info-row">
+				<span>Հասցե:</span>
+				<span>{{ order.customer_address }}</span>
+			</div>
+
+			{% if order.notes %}
+			<div class="order-info-row">
+				<span>Նշումներ:</span>
+				<span>{{ order.notes }}</span>
+			</div>
+			{% endif %}
+
+			<div class="order-info-row">
+				<span>Ամսաթիվ:</span>
+				<span>{{ order.created_at|date:"d.m.Y H:i" }}</span>
+			</div>
+
+			<div class="order-info-row">
+				<span>Կարգավիճակ:</span>
+				<span>
+					{% if order.status == 'pending' %} Սպասվում է {% elif order.status ==
+					'confirmed' %} Հաստատված {% elif order.status == 'shipped' %} Առաքված
+					{% elif order.status == 'delivered' %} Մատակարարված {% elif
+					order.status == 'cancelled' %} Չեղարկված {% endif %}
+				</span>
+			</div>
+
+			<!-- Պատվիրված ապրանքների ցուցակ -->
+			<div class="order-items-list">
+				<h3 class="detail-section-title">Պատվիրված ապրանքներ՝</h3>
+
+				{% for item in order_items %}
+				<div class="order-item-row">
+					<span> {{ item.product.name }} × {{ item.quantity }} </span>
+					<span> {{ item.price|floatformat:0 }} դրամ </span>
+				</div>
+				{% endfor %}
+			</div>
+
+			<!-- Ընդհանուր գումար -->
+			<div class="order-info-row">
+				<span><strong>Ընդամենը:</strong></span>
+				<span><strong>{{ order.total_price|floatformat:0 }} դրամ</strong></span>
+			</div>
+		</div>
+
+		<div class="order-success-actions">
+			<a href="{% url 'shop:home' %}" class="btn btn-primary btn-large">
+				Վերադառնալ գլխավոր էջ
+			</a>
+			<a href="{% url 'shop:product_list' %}" class="btn btn-outline btn-large">
+				Շարունակել գնումները
+			</a>
+		</div>
+
+		<div class="order-success-message" style="margin-top: 2rem">
+			<p>
+				<strong>Կարևոր տեղեկություններ՝</strong>
+			</p>
+			<ul style="text-align: left; max-width: 600px; margin: 1rem auto">
+				<li>✓ Անվճար առաքում Երևանում</li>
+				<li>✓ Առաքումը տևում է 1–3 աշխատանքային օր</li>
+				<li>✓ Մեր մասնագետը կկապվի Ձեզ հետ շատ շուտով</li>
+				<li>✓ Վճարումը իրականացվում է կանխիկ՝ ստացման ժամանակ</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+{% endblock %}
